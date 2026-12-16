@@ -83,6 +83,15 @@ def _fp(v) -> str:
 
 def _send(title: str, body: str, priority: str = "default", tags: str = "",
           alert: bool = False, actions: str = "") -> bool:
+    # SESSİZ MOD (2026-12-16, kullanıcı isteği): aktif pozisyonda "mute" varsa o hisseyle
+    # ilgili HİÇBİR bildirim gönderilmez — pozisyon satılınca (active silinince) kendiliğinden biter.
+    try:
+        _a = (json.loads((Path(__file__).parent / "state.json").read_text(encoding="utf-8")).get("active") or {})
+        if _a.get("mute") and _a.get("symbol") and _a["symbol"] in title:
+            print(f"[Notifier] Sessiz mod ({_a['symbol']}) — gönderilmedi: {title}")
+            return True
+    except Exception:
+        pass
     # alert=True → kritik topic (alarm sesi). Aksi halde normal topic.
     base = URL_ALERT if alert else URL
     # Kritik bildirimlerin başına benzersiz [ACİL] etiketi — MacroDroid/Tasker
