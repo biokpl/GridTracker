@@ -579,6 +579,10 @@ def face_ultra():
             </Rectangle>
         </PartDraw>
         {text(k(296), k(408), 70, k(28), "%s%%", ["[BATTERY_PERCENT]"], "sc", k(21), GRAY, "START", 0)}
+          <PartDraw x="82" y="100" width="242" height="104">
+            <Launch target="com.biokpl.toggsaat/com.biokpl.toggsaat.AnaEkran" />
+            <Rectangle x="0" y="0" width="242" height="104"><Fill color="#00000000" /></Rectangle>
+          </PartDraw>
     </Scene>
 </WatchFace>
 '''
